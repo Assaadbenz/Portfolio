@@ -64,16 +64,23 @@ document.addEventListener('DOMContentLoaded', () => {
      2. GESTION DU THÈME SOMBRE / CLAIR (DARK / LIGHT THEME)
      ========================================================================== */
   const themeToggleBtn = document.getElementById('theme-toggle');
+  // Icône SVG : soleil en mode sombre (passer au clair), lune en mode clair
+  function setThemeIcon(theme) {
+    if (!themeToggleBtn) return;
+    const icon = theme === 'dark' ? 'sun' : 'moon';
+    themeToggleBtn.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-${icon}"/></svg>`;
+    themeToggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
   const storedTheme = localStorage.getItem('theme');
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   // Définir le thème initial
   if (storedTheme === 'dark' || (!storedTheme && systemPrefersDark)) {
     document.documentElement.setAttribute('data-theme', 'dark');
-    if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
+    setThemeIcon('dark');
   } else {
     document.documentElement.setAttribute('data-theme', 'light');
-    if (themeToggleBtn) themeToggleBtn.textContent = '🌙';
+    setThemeIcon('light');
   }
 
   if (themeToggleBtn) {
@@ -83,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
-      themeToggleBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+      setThemeIcon(newTheme);
       showToast(newTheme === 'dark' ? 'Mode sombre activé' : 'Mode clair activé');
     });
   }

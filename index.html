@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://assaadbenz.github.io/Portfolio/images/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -30,6 +30,23 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#a-propos">Aller au contenu</a>
+  <!-- Sprite d'icônes SVG (style Lucide, licence ISC) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  </svg>
 
   <!-- Barre de Navigation -->
   <header class="header">
@@ -37,7 +54,7 @@
       <a href="#hero" class="nav-brand">Assaad<span class="dot">.</span></a>
       <div class="nav-mobile-controls">
         <button id="theme-toggle" class="theme-toggle-btn" title="Basculer Mode Sombre / Clair"
-          aria-label="Basculer Mode Sombre / Clair">🌙</button>
+          aria-label="Basculer Mode Sombre / Clair"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
         <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -49,7 +66,7 @@
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#projets">Projets</a></li>
         <li><a href="#parcours">Parcours</a></li>
-        <li><a href="cv.html" class="nav-cv-btn" title="Consulter et télécharger mon CV">📄 Mon CV</a></li>
+        <li><a href="cv.html" class="nav-cv-btn" title="Consulter et télécharger mon CV"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Mon CV</a></li>
         <li><a href="#contact" class="nav-cta">Me Contacter</a></li>
       </ul>
     </nav>
@@ -58,7 +75,7 @@
   <main>
     <!-- Section Hero -->
     <section id="hero" class="top-container">
-      <img class="top-cloud" src="images/cloud.png" alt="Nuage décoratif en haut à droite">
+      <img class="top-cloud" src="images/cloud.png" alt="" width="150" height="48" aria-hidden="true">
       <div class="title-text">
         <div class="hero-status-pill">
           <span class="status-pulse-dot"></span>
@@ -67,8 +84,8 @@
 
         <!-- Portrait Officiel dans le Dashboard Hero -->
         <div class="hero-avatar-wrapper">
-          <img class="hero-avatar-img" src="images/profile.jpg" alt="Photo professionnelle d'Assaad EL MILOUDI">
-          <div class="hero-avatar-badge" title="Disponible pour Stage PFE">💼</div>
+          <img class="hero-avatar-img" src="images/profile.jpg" alt="Photo professionnelle d'Assaad EL MILOUDI" width="768" height="1024" fetchpriority="high">
+          <div class="hero-avatar-badge" title="Disponible pour Stage PFE"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
         </div>
 
         <h1 class="hero-title">Je suis Assaad.</h1>
@@ -79,8 +96,8 @@
           Conception et développement Full-Stack, traitement et analyse des données, intelligence artificielle.
         </p>
         <div class="hero-actions">
-          <a href="cv.html" class="btn btn-primary">📄 Voir mon CV</a>
-          <a href="#contact" class="btn btn-secondary">✉️ Me contacter</a>
+          <a href="cv.html" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Voir mon CV</a>
+          <a href="#contact" class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Me contacter</a>
         </div>
         <p class="hero-secondary-links">
           <a href="cv.html?print=true" title="Ouvre directement l'export PDF du CV">Télécharger le PDF</a>
@@ -109,9 +126,8 @@
           </div>
         </div>
       </div>
-      <img class="bottom-cloud" src="images/cloud.png" alt="Nuage décoratif flottant à gauche">
-      <img class="mountain" src="images/mountain.png"
-        alt="Illustration de montagne symbolisant le parcours et l'ambition">
+      <img class="bottom-cloud" src="images/cloud.png" alt="" width="150" height="48" aria-hidden="true">
+      <img class="mountain" src="images/mountain.png" alt="" width="598" height="357" aria-hidden="true" loading="lazy" decoding="async">
     </section>
 
     <!-- Conteneur Central -->
@@ -123,19 +139,19 @@
           <h2 class="section-title">Bonjour &amp; Bienvenue</h2>
           <dl class="quick-facts" aria-label="Informations clés pour les recruteurs">
             <div class="quick-fact">
-              <dt>🎯 Recherche</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Recherche</dt>
               <dd>Stage de fin d’études (PFE)</dd>
             </div>
             <div class="quick-fact">
-              <dt>📅 Disponibilité</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Disponibilité</dt>
               <dd>Mars 2027 &bull; 5 à 6 mois</dd>
             </div>
             <div class="quick-fact">
-              <dt>📍 Localisation</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Localisation</dt>
               <dd>Meknès, Maroc</dd>
             </div>
             <div class="quick-fact">
-              <dt>🗣️ Langues</dt>
+              <dt><svg class="icon" aria-hidden="true"><use href="#i-languages"/></svg> Langues</dt>
               <dd>Français C1 &bull; Anglais C1</dd>
             </div>
           </dl>
@@ -165,7 +181,7 @@
           <!-- Carte 1 : Frontend -->
           <article class="skill-card">
             <div class="skill-media">
-              <div class="skill-icon-bubble">💻</div>
+              <div class="skill-icon-bubble" aria-hidden="true">💻</div>
             </div>
             <div class="skill-content">
               <h3 class="skill-heading">Frontend</h3>
@@ -188,7 +204,7 @@
           <!-- Carte 2 : Backend & API -->
           <article class="skill-card">
             <div class="skill-media">
-              <div class="skill-icon-bubble">⚙️</div>
+              <div class="skill-icon-bubble" aria-hidden="true">⚙️</div>
             </div>
             <div class="skill-content">
               <h3 class="skill-heading">Backend &amp; API</h3>
@@ -211,7 +227,7 @@
           <!-- Carte 3 : Bases de Données & ORM -->
           <article class="skill-card">
             <div class="skill-media">
-              <div class="skill-icon-bubble">🗄️</div>
+              <div class="skill-icon-bubble" aria-hidden="true">🗄️</div>
             </div>
             <div class="skill-content">
               <h3 class="skill-heading">Bases de Données &amp; ORM</h3>
@@ -231,7 +247,7 @@
           <!-- Carte 4 : Data & IA -->
           <article class="skill-card">
             <div class="skill-media">
-              <div class="skill-icon-bubble">📊</div>
+              <div class="skill-icon-bubble" aria-hidden="true">📊</div>
             </div>
             <div class="skill-content">
               <h3 class="skill-heading">Data &amp; IA</h3>
@@ -253,7 +269,7 @@
           <!-- Carte 5 : Cloud, Systèmes & Réseaux -->
           <article class="skill-card">
             <div class="skill-media">
-              <div class="skill-icon-bubble">☁️</div>
+              <div class="skill-icon-bubble" aria-hidden="true">☁️</div>
             </div>
             <div class="skill-content">
               <h3 class="skill-heading">Cloud, Systèmes &amp; Réseaux</h3>
@@ -275,7 +291,7 @@
           <!-- Carte 6 : Outils & Méthodes -->
           <article class="skill-card">
             <div class="skill-media">
-              <div class="skill-icon-bubble">🛠️</div>
+              <div class="skill-icon-bubble" aria-hidden="true">🛠️</div>
             </div>
             <div class="skill-content">
               <h3 class="skill-heading">Outils &amp; Méthodes</h3>
@@ -303,27 +319,27 @@
             <h3 class="extra-card-title">Compétences Comportementales (Soft Skills)</h3>
             <div class="soft-skills-grid">
               <div class="soft-skill-pill">
-                <span class="pill-icon">🧠</span>
+                <span class="pill-icon" aria-hidden="true">🧠</span>
                 <span>Résolution de problèmes (Problem Solving)</span>
               </div>
               <div class="soft-skill-pill">
-                <span class="pill-icon">🔍</span>
+                <span class="pill-icon" aria-hidden="true">🔍</span>
                 <span>Esprit d'analyse &amp; rigueur</span>
               </div>
               <div class="soft-skill-pill">
-                <span class="pill-icon">🚀</span>
+                <span class="pill-icon" aria-hidden="true">🚀</span>
                 <span>Autonomie &amp; curiosité continue</span>
               </div>
               <div class="soft-skill-pill">
-                <span class="pill-icon">🤝</span>
+                <span class="pill-icon" aria-hidden="true">🤝</span>
                 <span>Travail d'équipe &amp; collaboration</span>
               </div>
               <div class="soft-skill-pill">
-                <span class="pill-icon">⏱️</span>
+                <span class="pill-icon" aria-hidden="true">⏱️</span>
                 <span>Gestion du temps &amp; des priorités</span>
               </div>
               <div class="soft-skill-pill">
-                <span class="pill-icon">💬</span>
+                <span class="pill-icon" aria-hidden="true">💬</span>
                 <span>Communication professionnelle</span>
               </div>
             </div>
@@ -417,7 +433,7 @@
           <!-- Projet 1 : Générateur de Prompts Textuels -->
           <article class="project-card" data-category="ai">
             <div class="project-header-banner banner-prompt">
-              <div class="project-banner-icon">🤖</div>
+              <div class="project-banner-icon" aria-hidden="true">🤖</div>
               <span class="project-banner-badge">Python &bull; IA &amp; Prompt Engineering</span>
             </div>
             <div class="project-info">
@@ -447,7 +463,7 @@
           <!-- Projet 2 : Ideas Blog - Plateforme de partage d'idées -->
           <article class="project-card" data-category="web">
             <div class="project-header-banner banner-ideas">
-              <div class="project-banner-icon">💡</div>
+              <div class="project-banner-icon" aria-hidden="true">💡</div>
               <span class="project-banner-badge">PHP Laravel &bull; Bootstrap</span>
             </div>
             <div class="project-info">
@@ -478,7 +494,7 @@
           <!-- Projet 3 : MERN Secure Kanban -->
           <article class="project-card" data-category="web">
             <div class="project-header-banner banner-kanban">
-              <div class="project-banner-icon">📋</div>
+              <div class="project-banner-icon" aria-hidden="true">📋</div>
               <span class="project-banner-badge">TypeScript &bull; MERN Stack &bull; Sécurité</span>
             </div>
             <div class="project-info">
@@ -510,7 +526,7 @@
           <!-- Projet 4 : MindFlow - Mobile Task Manager -->
           <article class="project-card" data-category="mobile">
             <div class="project-header-banner banner-mindflow">
-              <div class="project-banner-icon">⚡</div>
+              <div class="project-banner-icon" aria-hidden="true">⚡</div>
               <span class="project-banner-badge">TypeScript &bull; Mobile &bull; Productivité</span>
             </div>
             <div class="project-info">
@@ -541,7 +557,7 @@
           <!-- Projet 5 : Job Scraper - Recommandation d'offres -->
           <article class="project-card" data-category="data">
             <div class="project-header-banner banner-scrapper">
-              <div class="project-banner-icon">🔍</div>
+              <div class="project-banner-icon" aria-hidden="true">🔍</div>
               <span class="project-banner-badge">React &bull; FastAPI &bull; NLP</span>
             </div>
             <div class="project-info">
@@ -572,7 +588,7 @@
           <!-- Projet 6 : Fleet Tracker - Suivi de flotte -->
           <article class="project-card" data-category="web">
             <div class="project-header-banner banner-fleet">
-              <div class="project-banner-icon">🚛</div>
+              <div class="project-banner-icon" aria-hidden="true">🚛</div>
               <span class="project-banner-badge">TypeScript &bull; Web</span>
             </div>
             <div class="project-info">
@@ -710,7 +726,7 @@
           <h3 class="certifications-title">📜 Certifications en Ligne</h3>
           <div class="certifications-grid">
             <div class="cert-card">
-              <div class="cert-icon">🌐</div>
+              <div class="cert-icon" aria-hidden="true">🌐</div>
               <div class="cert-info">
                 <h4 class="cert-name">Data Science Essentials</h4>
                 <span class="cert-issuer">Cisco Academy</span>
@@ -721,7 +737,7 @@
             </div>
 
             <div class="cert-card">
-              <div class="cert-icon">💻</div>
+              <div class="cert-icon" aria-hidden="true">💻</div>
               <div class="cert-info">
                 <h4 class="cert-name">The Complete Web Development Bootcamp</h4>
                 <span class="cert-issuer">Udemy</span>
@@ -758,20 +774,20 @@
         <div class="contact-cards-grid">
           <div class="contact-info-card" data-copy="elmiloudiassaad2@gmail.com" title="Cliquez pour copier l'email"
             style="cursor: pointer;">
-            <div class="contact-card-icon">📧</div>
+            <div class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
             <span class="contact-card-label">Email (Cliquez pour copier)</span>
             <a href="mailto:elmiloudiassaad2@gmail.com" class="contact-card-value">elmiloudiassaad2@gmail.com</a>
           </div>
 
           <div class="contact-info-card" data-copy="0662079568" title="Cliquez pour copier le numéro"
             style="cursor: pointer;">
-            <div class="contact-card-icon">📞</div>
+            <div class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
             <span class="contact-card-label">Téléphone (Cliquez pour copier)</span>
             <a href="tel:0662079568" class="contact-card-value">06 62 07 95 68</a>
           </div>
 
           <div class="contact-info-card">
-            <div class="contact-card-icon">📍</div>
+            <div class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></div>
             <span class="contact-card-label">Adresse</span>
             <span class="contact-card-value">Rue 20 N° 22 OLM El Bassatine, Meknès</span>
           </div>
@@ -783,9 +799,9 @@
           <p class="assistant-subtitle">Sélectionnez votre type de demande pour pré-remplir instantanément votre message :</p>
           
           <div class="template-pills">
-            <button type="button" class="template-pill active" data-subject="Proposition de Stage PFE (Mars - Juillet 2027)" data-msg="Bonjour Assaad,&#10;&#10;Nous avons découvert votre profil et vos projets avec grand intérêt. Nous souhaiterions échanger avec vous concernant une opportunité de Stage PFE au sein de notre équipe à compter de mars 2027.&#10;&#10;Bien cordialement,">💼 Stage PFE (Mars 2027)</button>
-            <button type="button" class="template-pill" data-subject="Opportunité de Projet / Mission IT" data-msg="Bonjour Assaad,&#10;&#10;Nous recherchons un profil avec vos compétences Full-Stack et Data pour collaborer sur un projet innovant. Pouvons-nous convenir d'un échange ?&#10;&#10;Cordialement,">🚀 Projet / Mission IT</button>
-            <button type="button" class="template-pill" data-subject="Prise de contact professionnelle" data-msg="Bonjour Assaad,&#10;&#10;J'aimerais entrer en contact avec vous pour échanger autour de vos réalisations techniques et opportunités à venir.&#10;&#10;À bientôt,">👋 Contact Général</button>
+            <button type="button" class="template-pill active" data-subject="Proposition de Stage PFE (Mars - Juillet 2027)" data-msg="Bonjour Assaad,&#10;&#10;Nous avons découvert votre profil et vos projets avec grand intérêt. Nous souhaiterions échanger avec vous concernant une opportunité de Stage PFE au sein de notre équipe à compter de mars 2027.&#10;&#10;Bien cordialement,"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg> Stage PFE (Mars 2027)</button>
+            <button type="button" class="template-pill" data-subject="Opportunité de Projet / Mission IT" data-msg="Bonjour Assaad,&#10;&#10;Nous recherchons un profil avec vos compétences Full-Stack et Data pour collaborer sur un projet innovant. Pouvons-nous convenir d'un échange ?&#10;&#10;Cordialement,"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg> Projet / Mission IT</button>
+            <button type="button" class="template-pill" data-subject="Prise de contact professionnelle" data-msg="Bonjour Assaad,&#10;&#10;J'aimerais entrer en contact avec vous pour échanger autour de vos réalisations techniques et opportunités à venir.&#10;&#10;À bientôt,"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Contact Général</button>
           </div>
 
           <form id="contact-quick-form" class="quick-contact-form" onsubmit="return false;">
@@ -809,12 +825,12 @@
               <a id="btn-send-gmail" class="btn btn-cta"
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=elmiloudiassaad2@gmail.com&su=Proposition%20de%20Stage%20PFE%20(Mars%20-%20Juillet%202027)"
                 target="_blank" rel="noopener noreferrer" title="Ouvrir directement dans Gmail">
-                ✉️ Envoyer via Gmail
+                <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> Envoyer via Gmail
               </a>
               <a id="btn-send-client" class="btn btn-secondary"
                 href="mailto:elmiloudiassaad2@gmail.com?subject=Proposition%20de%20Stage%20PFE%20(Mars%20-%20Juillet%202027)"
                 title="Ouvrir dans votre logiciel de messagerie">
-                💻 Client Mail (Outlook, Apple Mail...)
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Client Mail (Outlook, Apple Mail...)
               </a>
             </div>
           </form>
@@ -838,10 +854,10 @@
 
   <!-- Barre d'actions rapides recruteur (mobile uniquement) -->
   <nav class="mobile-action-bar" aria-label="Actions rapides">
-    <a href="cv.html" class="mab-item mab-primary"><span aria-hidden="true">📄</span> CV</a>
-    <a href="mailto:elmiloudiassaad2@gmail.com?subject=Proposition%20de%20Stage%20PFE%20(Mars%202027)" class="mab-item"><span aria-hidden="true">✉️</span> Email</a>
-    <a href="tel:+212662079568" class="mab-item"><span aria-hidden="true">📞</span> Appeler</a>
-    <a href="https://github.com/Assaadbenz" target="_blank" rel="noopener noreferrer" class="mab-item"><span aria-hidden="true">💻</span> GitHub</a>
+    <a href="cv.html" class="mab-item mab-primary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
+    <a href="mailto:elmiloudiassaad2@gmail.com?subject=Proposition%20de%20Stage%20PFE%20(Mars%202027)" class="mab-item"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email</a>
+    <a href="tel:+212662079568" class="mab-item"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Appeler</a>
+    <a href="https://github.com/Assaadbenz" target="_blank" rel="noopener noreferrer" class="mab-item"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
   </nav>
 
   <!-- Bouton Flottant Retour en Haut -->
@@ -849,7 +865,7 @@
     aria-label="Retour en haut de page">↑</button>
 
   <!-- Script d'améliorations interactives -->
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 
 </html>

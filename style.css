@@ -3340,3 +3340,277 @@ button:focus-visible,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   CONTRASTE WCAG AA (4.5:1) — couleurs de texte teal assombries / éclaircies
+   ========================================================================== */
+:root {
+  /* #0d9488 sur blanc = 3.7:1 ; #0f766e = 5.5:1 */
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+}
+
+[data-theme="dark"] {
+  /* Teal clair lisible sur fonds sombres (#2dd4bf sur #0f172a ≈ 10:1) */
+  --color-primary: #2dd4bf;
+  --color-primary-hover: #5eead4;
+}
+
+/* Bouton "Me Contacter" : texte sombre sur teal clair en mode sombre */
+[data-theme="dark"] .nav-links a.nav-cta,
+[data-theme="dark"] .nav-links a.nav-cta:hover {
+  color: #042f2e;
+}
+
+[data-theme="dark"] .btn-cv-direct:hover {
+  color: #042f2e;
+}
+
+.project-badge-pill.status-open {
+  color: #047857;
+}
+
+.timeline-badge.current {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .timeline-badge.current {
+  background-color: #2dd4bf;
+  color: #042f2e;
+}
+
+/* Pied de page */
+.footer-link {
+  color: #0b3b38;
+}
+
+.copyright {
+  color: #0b3b38;
+}
+
+[data-theme="dark"] .footer-link {
+  color: #5eead4;
+}
+
+[data-theme="dark"] .footer-link:hover,
+[data-theme="dark"] .footer-link:focus {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .copyright {
+  color: #94a3b8;
+}
+
+/* Textes trop petits (< 12px) */
+.project-tag,
+.project-banner-badge,
+.project-badge-pill {
+  font-size: 0.78rem;
+}
+
+/* Boutons à fond dégradé : texte blanc ≥ 4.5:1 en clair, texte sombre en sombre */
+.btn-primary,
+.btn-cta,
+.nav-cv-btn,
+.filter-btn.active,
+.mab-item.mab-primary {
+  background: linear-gradient(135deg, #0f766e 0%, #0b5f58 100%);
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-cta:hover,
+.nav-cv-btn:hover {
+  background: linear-gradient(135deg, #115e59 0%, #0a4f4a 100%);
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-cta,
+[data-theme="dark"] .nav-cv-btn,
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .mab-item.mab-primary {
+  background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+  color: #042f2e !important;
+}
+
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-cta:hover,
+[data-theme="dark"] .nav-cv-btn:hover {
+  background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+}
+
+/* ==========================================================================
+   ICÔNES SVG (remplacent les emojis dans les contrôles d'interface)
+   ========================================================================== */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.18em;
+}
+
+.btn .icon,
+.nav-cv-btn .icon,
+.mab-item .icon,
+.template-pill .icon {
+  margin-right: 0.15em;
+}
+
+.btn {
+  gap: 0.45rem;
+}
+
+.theme-toggle-btn {
+  color: var(--color-primary);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-avatar-badge {
+  color: #ffffff;
+}
+
+.hero-avatar-badge .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.contact-card-icon .icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.75;
+}
+
+.quick-fact dt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quick-fact dt .icon {
+  color: var(--color-primary);
+  width: 15px;
+  height: 15px;
+}
+
+.mobile-menu-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Lien d'évitement clavier */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+[data-theme="dark"] .skip-link {
+  color: #042f2e;
+}
+
+/* Ancres : ne pas passer sous la barre de navigation fixe */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+  .template-pill {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .contact-card-value {
+    display: inline-block;
+    padding: 0.55rem 0.25rem;
+  }
+
+  /* Liens secondaires du hero : séparateurs masqués, espacement régulier */
+  .hero-secondary-links span[aria-hidden="true"] {
+    display: none;
+  }
+
+  .hero-secondary-links {
+    gap: 0.25rem 1.1rem;
+  }
+}
+
+/* Indication "lecture mobile" du CV : uniquement sur petit écran */
+.cv-mobile-hint {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .cv-mobile-hint {
+    display: block;
+  }
+}
+
+/* Impression du CV : annule les styles "pilule" mobiles / sombres des coordonnées
+   (une page A4 fait < 768px de large, donc les règles mobiles s'appliquaient) */
+@media print {
+  .cv-mobile-hint {
+    display: none !important;
+  }
+
+  .cv-doc-contact-line {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    margin-bottom: 0.1rem !important;
+  }
+
+  .cv-doc-contact-line .cv-sep {
+    display: inline !important;
+  }
+
+  .cv-doc-contact-line a,
+  .cv-doc-contact-line span {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    display: inline !important;
+    color: #222222 !important;
+    font-size: 8.5pt !important;
+    word-break: normal !important;
+  }
+
+  .cv-doc-lang-row {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
+  }
+
+  .cv-doc-lang-row .cv-sep {
+    display: inline !important;
+  }
+}
