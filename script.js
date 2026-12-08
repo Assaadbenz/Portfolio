@@ -161,7 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const revealElements = document.querySelectorAll('.reveal');
 
-  if ('IntersectionObserver' in window) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    // Seuil à 0 : un bloc très haut (grilles empilées sur mobile) ne peut jamais
+    // atteindre un ratio de 15 % sur un petit écran et resterait invisible.
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -170,13 +174,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }, {
-      rootMargin: '0px 0px -60px 0px',
-      threshold: 0.15
+      rootMargin: '0px 0px -40px 0px',
+      threshold: 0
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
   } else {
-    // Repli si IntersectionObserver n'est pas supporté
+    // Repli : pas d'IntersectionObserver ou mouvements réduits demandés
     revealElements.forEach(el => el.classList.add('active'));
   }
 
@@ -445,4 +449,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 700);
   }
 
+});
+
+/* Parcours : afficher / masquer les formations anciennes sur mobile */
+document.querySelectorAll('.timeline-toggle').forEach(btn => {
+  const column = btn.closest('.timeline-column');
+  const hiddenCount = column.querySelectorAll('.timeline-item-older').length;
+  btn.addEventListener('click', () => {
+    const expanded = column.classList.toggle('show-all');
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.textContent = expanded
+      ? 'Masquer les formations antérieures'
+      : `Afficher tout le parcours (${hiddenCount} de plus)`;
+  });
 });

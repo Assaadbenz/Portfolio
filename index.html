@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://assaadbenz.github.io/Portfolio/images/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -49,8 +49,7 @@
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#projets">Projets</a></li>
         <li><a href="#parcours">Parcours</a></li>
-        <li><a href="cv.html">Mon CV</a></li>
-        <li><a href="cv.html?print=true" class="nav-cv-btn" title="Télécharger ou imprimer mon CV au format PDF">📄 Télécharger CV (PDF)</a></li>
+        <li><a href="cv.html" class="nav-cv-btn" title="Consulter et télécharger mon CV">📄 Mon CV</a></li>
         <li><a href="#contact" class="nav-cta">Me Contacter</a></li>
       </ul>
     </nav>
@@ -80,10 +79,16 @@
           Conception et développement Full-Stack, traitement et analyse des données, intelligence artificielle.
         </p>
         <div class="hero-actions">
-          <a href="#projets" class="btn btn-primary">Explorer mes projets</a>
-          <a href="cv.html" class="btn btn-secondary">Consulter mon CV complet</a>
-          <a href="cv.html?print=true" class="btn btn-cv-direct" title="Télécharger ou imprimer mon CV au format PDF">📥 Télécharger CV (PDF)</a>
+          <a href="cv.html" class="btn btn-primary">📄 Voir mon CV</a>
+          <a href="#contact" class="btn btn-secondary">✉️ Me contacter</a>
         </div>
+        <p class="hero-secondary-links">
+          <a href="cv.html?print=true" title="Ouvre directement l'export PDF du CV">Télécharger le PDF</a>
+          <span aria-hidden="true">•</span>
+          <a href="#projets">Voir mes projets</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://github.com/Assaadbenz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
         <!-- Bandeau de Statistiques & Highlights -->
         <div class="hero-stats-strip">
           <div class="hero-stat-pill">
@@ -115,8 +120,25 @@
       <!-- Section À Propos -->
       <section id="a-propos" class="section profile-section">
         <div class="profile-card reveal">
-          <img class="profile-img" src="images/profile.jpg" alt="Portrait de profil d'Assaad EL MILOUDI">
           <h2 class="section-title">Bonjour &amp; Bienvenue</h2>
+          <dl class="quick-facts" aria-label="Informations clés pour les recruteurs">
+            <div class="quick-fact">
+              <dt>🎯 Recherche</dt>
+              <dd>Stage de fin d’études (PFE)</dd>
+            </div>
+            <div class="quick-fact">
+              <dt>📅 Disponibilité</dt>
+              <dd>Mars 2027 &bull; 5 à 6 mois</dd>
+            </div>
+            <div class="quick-fact">
+              <dt>📍 Localisation</dt>
+              <dd>Meknès, Maroc</dd>
+            </div>
+            <div class="quick-fact">
+              <dt>🗣️ Langues</dt>
+              <dd>Français C1 &bull; Anglais C1</dd>
+            </div>
+          </dl>
           <p class="intro">
             Étudiant en <strong>Master 2 en Ingénierie des Systèmes Informatiques à SUPMTI Meknès</strong>, je développe des compétences en conception et <strong>développement Full-Stack</strong> ainsi qu’en <strong>traitement et analyse des données</strong>. Mon parcours m’a permis d’acquérir des connaissances en technologies web, en ingénierie logicielle et en intelligence artificielle. Je souhaite mettre ces acquis au service de projets informatiques concrets et approfondir mon expérience dans un environnement professionnel.<br><br>
             <strong>Je recherche un stage de fin d’études de cinq à six mois à partir de mars 2027.</strong>
@@ -618,7 +640,7 @@
               </p>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item timeline-item-older">
               <span class="timeline-badge">Septembre 2022 &ndash; Juin 2023</span>
               <h4 class="timeline-title">1ère année de Cycle Préparatoire Scientifique</h4>
               <p class="timeline-subtitle">UPF</p>
@@ -627,7 +649,7 @@
               </p>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item timeline-item-older">
               <span class="timeline-badge">Septembre 2020 &ndash; Juillet 2021</span>
               <h4 class="timeline-title">1ère année en Développement Informatique</h4>
               <p class="timeline-subtitle">ISTAG BAB TIZIMI</p>
@@ -636,7 +658,7 @@
               </p>
             </div>
 
-            <div class="timeline-item">
+            <div class="timeline-item timeline-item-older">
               <span class="timeline-badge">Septembre 2019 &ndash; Juillet 2020</span>
               <h4 class="timeline-title">Baccalauréat Sciences Physiques et Chimiques (BIOF)</h4>
               <p class="timeline-subtitle">Émile Anouar, Meknès</p>
@@ -644,6 +666,7 @@
                 Baccalauréat scientifique, option français.
               </p>
             </div>
+            <button type="button" class="timeline-toggle" aria-expanded="false">Afficher tout le parcours (3 de plus)</button>
           </div>
 
           <!-- Colonne Stages / Expériences -->
@@ -813,12 +836,20 @@
     </p>
   </footer>
 
+  <!-- Barre d'actions rapides recruteur (mobile uniquement) -->
+  <nav class="mobile-action-bar" aria-label="Actions rapides">
+    <a href="cv.html" class="mab-item mab-primary"><span aria-hidden="true">📄</span> CV</a>
+    <a href="mailto:elmiloudiassaad2@gmail.com?subject=Proposition%20de%20Stage%20PFE%20(Mars%202027)" class="mab-item"><span aria-hidden="true">✉️</span> Email</a>
+    <a href="tel:+212662079568" class="mab-item"><span aria-hidden="true">📞</span> Appeler</a>
+    <a href="https://github.com/Assaadbenz" target="_blank" rel="noopener noreferrer" class="mab-item"><span aria-hidden="true">💻</span> GitHub</a>
+  </nav>
+
   <!-- Bouton Flottant Retour en Haut -->
   <button id="back-to-top" class="back-to-top" title="Retour en haut de page"
     aria-label="Retour en haut de page">↑</button>
 
   <!-- Script d'améliorations interactives -->
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 
 </html>
