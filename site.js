@@ -20,7 +20,7 @@
     toggle.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-${dark ? 'sun' : 'moon'}"/></svg>`;
     toggle.setAttribute('aria-label', dark ? 'Passer au thème clair' : 'Passer au thème sombre');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#151513' : '#f6f4ef');
+    if (meta) meta.setAttribute('content', dark ? '#111830' : '#eef0eb');
   }
 
   if (toggle) {
@@ -71,6 +71,9 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach((section) => observer.observe(section));
+    // Retour en haut de page (présentation) : aucun lien actif
+    const intro = document.getElementById('a-propos');
+    if (intro) observer.observe(intro);
   }
 })();
 

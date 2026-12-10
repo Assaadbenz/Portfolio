@@ -1,4 +1,4 @@
-/* CV (cv.html) — s'appuie sur site.css (couleurs, polices, en-tête, pied de page).
+/* CV (cv.html) — s'appuie sur site.css (couleurs, police Archivo, en-tête, pied de page).
    À l'écran : deux feuilles de papier. À l'impression : 2 pages A4 strictes. */
 
 .cv-main {
@@ -32,17 +32,38 @@ button.button {
 /* Feuilles ------------------------------------------------------------- */
 
 .cv-page-sheet {
+  position: relative;
   background: var(--paper-raised);
   border: 1px solid var(--rule);
+  border-radius: var(--radius);
   padding: 2.75rem 3rem 2rem;
   margin-bottom: 1.25rem;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+/* Bande de zellige en tête de la première feuille (écran uniquement) */
+.cv-page-1 {
+  padding-top: 3.75rem;
+}
+
+.cv-page-1::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5rem;
+  background: var(--accent);
+  opacity: 0.5;
+  -webkit-mask: url('images/zellige.svg') 0 0 / 1.5rem 1.5rem repeat-x;
+  mask: url('images/zellige.svg') 0 0 / 1.5rem 1.5rem repeat-x;
 }
 
 .cv-page-separator {
-  font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--ink-faint);
   text-align: center;
   margin: 0 0 1.25rem;
@@ -55,18 +76,18 @@ button.button {
 }
 
 .cv-doc-name {
-  font-family: var(--serif);
-  font-size: 2.2rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.15;
-  margin-bottom: 0.3rem;
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
 }
 
 .cv-doc-headline {
   font-weight: 600;
   font-size: 1rem;
-  margin-bottom: 0.4rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
 }
 
 .cv-doc-contact-line {
@@ -92,15 +113,26 @@ button.button {
 }
 
 .cv-doc-sec-title {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.3rem;
   margin-bottom: 0.75rem;
+}
+
+.cv-doc-sec-title::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  flex-shrink: 0;
+  background: var(--ocre);
+  -webkit-mask: url('images/star.svg') center / contain no-repeat;
+  mask: url('images/star.svg') center / contain no-repeat;
 }
 
 .cv-doc-paragraph,
@@ -150,13 +182,13 @@ button.button {
 }
 
 .cv-doc-place {
-  color: var(--ink);
-  font-weight: 500;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .cv-doc-date {
-  font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--ink-faint);
 }
 
@@ -170,9 +202,9 @@ button.button {
 }
 
 .cv-doc-entry-tech {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .cv-doc-desc {
@@ -225,8 +257,7 @@ button.button {
   justify-content: space-between;
   margin-top: auto;
   padding-top: 1.5rem;
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--ink-faint);
 }
 
@@ -251,6 +282,10 @@ button.button {
     padding: 1.5rem 1.15rem 1.25rem;
     margin-left: -0.35rem;
     margin-right: -0.35rem;
+  }
+
+  .cv-page-1 {
+    padding-top: 2.75rem;
   }
 
   .cv-doc-name {
@@ -322,7 +357,18 @@ button.button {
     box-sizing: border-box;
   }
 
+  .cv-page-1::before,
+  .cv-doc-sec-title::before {
+    display: none !important;
+  }
+
+  .cv-page-sheet {
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
   .cv-page-1 {
+    padding-top: 0 !important;
     break-after: page;
     page-break-after: always;
   }
@@ -346,7 +392,8 @@ button.button {
 
   .cv-doc-section { margin-top: 0.85rem; }
   .cv-doc-sec-title {
-    font-size: 8.5pt;
+    display: block;
+    font-size: 9pt;
     border-bottom: 1px solid #000000;
     margin-bottom: 0.38rem;
     padding-bottom: 0.1rem;
